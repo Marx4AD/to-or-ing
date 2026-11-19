@@ -1,0 +1,10 @@
+# Publish only the app and the card; everything else (tests/, Doc/) stays local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/app.js
+!/logic.js
+!/content.js
+!/口訣卡.html
+!/口訣卡.pdf

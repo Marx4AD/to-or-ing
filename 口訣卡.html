@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口訣卡｜to V 還是 V-ing？</title>
+<link rel="icon" href="data:,">
+<style>
+  @page { size: A4; margin: 10mm; }
+
+  :root {
+    --to: #1d4ed8; --to-bg: #dbeafe;
+    --ing: #c2410c; --ing-bg: #ffedd5;
+    --both: #6d28d9; --both-bg: #ede9fe;
+    --mix: #334155; --mix-bg: #f1f5f9;
+    --ink: #1f2937; --muted: #475569;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    color: var(--ink); background: #fff;
+    font: 13px/1.4 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+
+  .sheet { display: flex; flex-direction: column; gap: 5px; }
+
+  .ct { color: var(--to); }
+  .ci { color: var(--ing); }
+  .kt, .ki, .kb { font-weight: 700; border-radius: 3px; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .kt { color: var(--to); background: var(--to-bg); }
+  .ki { color: var(--ing); background: var(--ing-bg); }
+  .kb { color: var(--both); background: var(--both-bg); }
+
+  .to { --c: var(--to); --c-bg: var(--to-bg); }
+  .ing { --c: var(--ing); --c-bg: var(--ing-bg); }
+  .both { --c: var(--both); --c-bg: var(--both-bg); }
+  .mix { --c: var(--mix); --c-bg: var(--mix-bg); }
+
+  .box { border: 2px solid var(--c); border-radius: 10px; }
+  .box > h2 {
+    font-size: 15px; line-height: 1.3; color: var(--c); background: var(--c-bg);
+    padding: 3px 10px; border-bottom: 1.5px solid var(--c); border-radius: 8px 8px 0 0;
+  }
+  .box > h2 .sub { font-weight: 400; color: var(--ink); }
+  .bd { padding: 5px 10px 7px; }
+
+  .head { display: flex; align-items: center; gap: 8px; text-align: center; padding: 4px 12px 6px; }
+  /* Equal-width spacer on the left keeps the title centered on the sheet despite the QR on the right. */
+  .head::before { content: ""; flex: none; width: 76px; }
+  .head-text { flex: 1; min-width: 0; }
+  .qr { flex: none; width: 76px; margin: 0; }
+  .qr svg { display: block; width: 72px; height: 72px; margin: 0 auto; background: #fff; }
+  .qr figcaption { font-size: 12px; line-height: 1.2; margin-top: 2px; color: var(--mix); font-weight: 700; }
+  .head h1 { font-size: 26px; line-height: 1.2; letter-spacing: .5px; }
+  .slogan { font-size: 21px; line-height: 1.25; font-weight: 700; }
+  .rule { font-size: 14px; margin-top: 4px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cols .box > h2 { font-size: 16px; padding: 4px 10px; }
+  .note { font-weight: 700; color: var(--c); margin-bottom: 5px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chips li {
+    font-size: 12px; white-space: nowrap; line-height: 1.3;
+    border: 1.5px solid var(--c); border-radius: 999px; padding: 0 7px; background: var(--c-bg);
+  }
+  .chips b { font-size: 13px; color: var(--c); }
+
+  .story { margin-top: 6px; border-left: 3px solid var(--c); padding-left: 8px; }
+  .story h3 { font-size: 13.5px; color: var(--c); margin-bottom: 1px; }
+  .story li { margin-bottom: 2px; }
+  .story .en { display: block; font-size: 13.5px; line-height: 1.3; }
+  .story .zh { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
+  .story b { color: var(--c); background: var(--c-bg); border-radius: 3px; padding: 0 2px; }
+
+  .tip { margin-top: 5px; padding-top: 4px; border-top: 1.5px dashed var(--c); }
+  .tip .en { display: block; }
+
+  .both .bd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .both h2::before { content: "⇄ "; }
+  .ex { font-size: 13.5px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 3px 8px; border-bottom: 1px solid #cbd5e1; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  thead th { font-size: 13px; border-bottom: 2px solid currentColor; }
+  thead th.ct { border-bottom-color: var(--to); }
+  thead th.ci { border-bottom-color: var(--ing); }
+  tbody th { width: 84px; font-size: 13.5px; }
+  td .zh { color: var(--muted); font-size: 12px; }
+
+  .prep .ex { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+
+  .traps li { padding-left: 1.3em; text-indent: -1.3em; }
+  .traps li + li { margin-top: 5px; }
+  .traps li::before { content: "◆ "; color: var(--mix); }
+
+  .foot {
+    text-align: center; font-size: 15px; font-weight: 700; padding: 4px 10px;
+    border: 2px dashed var(--mix); border-radius: 10px;
+  }
+
+  .print-btn, .pdf-link {
+    display: inline-flex; align-items: center; vertical-align: middle;
+    font: inherit; font-size: 17px; font-weight: 700; min-height: 48px; padding: 0 22px;
+    border-radius: 12px; cursor: pointer; text-decoration: none;
+  }
+  .print-btn { color: #fff; background: var(--mix); border: 0; }
+  .pdf-link { color: var(--mix); background: #fff; border: 2px solid var(--mix); margin-left: 10px; }
+
+  @media screen {
+    body { background: #e5e7eb; padding: 12px 0 28px; }
+    .toolbar { text-align: center; margin-bottom: 12px; }
+    .sheet {
+      width: 210mm; min-height: 297mm; margin: 0 auto; padding: 10mm;
+      background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+      zoom: var(--fit, 1);
+    }
+  }
+  @media print {
+    .toolbar { display: none; }
+    .sheet { width: 190mm; max-width: 100%; margin: 0 auto; }
+  }
+</style>
+<script>
+  // Phones open this from the app: shrink the A4 sheet to the screen width (screen only; print ignores --fit).
+  (function () {
+    var SHEET_PX = 210 * 96 / 25.4 + 16;
+    function fit() {
+      var scale = Math.min(1, document.documentElement.clientWidth / SHEET_PX);
+      document.documentElement.style.setProperty('--fit', scale.toFixed(3));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+</head>
+<body>
+<div class="toolbar"><button type="button" class="print-btn" onclick="window.print()">🖨 列印</button><a class="pdf-link" href="口訣卡.pdf">📄 PDF 版</a></div>
+
+<main class="sheet">
+  <header class="box mix head">
+    <div class="head-text">
+      <h1><span class="ct">to V</span> 還是 <span class="ci">V-ing</span>？一張搞懂</h1>
+      <p class="slogan"><span class="ct">to 往前看 →</span>　<span class="ci">ing 看那件事 📦</span></p>
+      <p class="rule">先看空格前面的關鍵字：它在「往前想去做」<b class="kt">→ to V</b>；在「處理一件事」<b class="ki">→ V-ing</b></p>
+    </div>
+    <figure class="qr" data-qr-url="https://marx4ad.github.io/to-or-ing/">
+      <!-- QR:start --><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code：https://marx4ad.github.io/to-or-ing/"><path fill="#000" d="M1 1h7v1h-7zM10 1h1v1h-1zM13 1h2v1h-2zM16 1h1v1h-1zM18 1h3v1h-3zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM12 2h1v1h-1zM14 2h5v1h-5zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h3v1h-3zM14 3h1v1h-1zM17 3h1v1h-1zM19 3h2v1h-2zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM15 4h1v1h-1zM18 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h3v1h-3zM18 5h4v1h-4zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h3v1h-3zM13 6h1v1h-1zM16 6h2v1h-2zM19 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM9 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h5v1h-5zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h5v1h-5zM4 10h2v1h-2zM9 10h2v1h-2zM14 10h2v1h-2zM17 10h5v1h-5zM23 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h6v1h-6zM18 11h1v1h-1zM25 11h1v1h-1zM1 12h1v1h-1zM3 12h2v1h-2zM8 12h1v1h-1zM11 12h4v1h-4zM17 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM6 13h2v1h-2zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h3v1h-3zM24 13h1v1h-1zM26 13h2v1h-2zM2 14h5v1h-5zM9 14h2v1h-2zM17 14h9v1h-9zM29 14h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM12 15h1v1h-1zM16 15h3v1h-3zM22 15h1v1h-1zM26 15h2v1h-2zM1 16h2v1h-2zM5 16h1v1h-1zM8 16h2v1h-2zM11 16h3v1h-3zM15 16h2v1h-2zM21 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM6 17h2v1h-2zM9 17h1v1h-1zM12 17h2v1h-2zM18 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM26 17h2v1h-2zM1 18h3v1h-3zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h4v1h-4zM17 18h1v1h-1zM20 18h6v1h-6zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM7 19h1v1h-1zM14 19h4v1h-4zM21 19h1v1h-1zM24 19h2v1h-2zM27 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h2v1h-2zM11 20h2v1h-2zM14 20h1v1h-1zM16 20h2v1h-2zM19 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM5 21h1v1h-1zM7 21h3v1h-3zM11 21h2v1h-2zM15 21h1v1h-1zM18 21h1v1h-1zM20 21h6v1h-6zM27 21h3v1h-3zM9 22h5v1h-5zM18 22h2v1h-2zM21 22h1v1h-1zM25 22h5v1h-5zM1 23h7v1h-7zM11 23h3v1h-3zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h3v1h-3zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM20 24h2v1h-2zM25 24h1v1h-1zM28 24h1v1h-1zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM9 25h2v1h-2zM16 25h4v1h-4zM21 25h5v1h-5zM27 25h1v1h-1zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h3v1h-3zM17 26h6v1h-6zM26 26h4v1h-4zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h3v1h-3zM20 27h1v1h-1zM22 27h7v1h-7zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h4v1h-4zM17 28h1v1h-1zM21 28h1v1h-1zM23 28h4v1h-4zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h1v1h-1zM13 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h3v1h-3zM27 29h1v1h-1z"/></svg><!-- QR:end -->
+      <figcaption>掃我開始練習</figcaption>
+    </figure>
+  </header>
+
+  <div class="cols">
+    <section class="box to">
+      <h2>→ to V｜往前看：還沒做、要去做</h2>
+      <div class="bd">
+        <p class="note">to 本來就是「往、去」（go to school）</p>
+        <ul class="chips">
+          <li><b>want</b> 想要</li>
+          <li><b>hope</b> 希望</li>
+          <li><b>plan</b> 打算</li>
+          <li><b>decide</b> 決定</li>
+          <li><b>need</b> 需要</li>
+          <li><b>would like</b> 想要（較客氣）</li>
+          <li><b>learn</b> 學（會）</li>
+          <li><b>promise</b> 答應</li>
+          <li><b>agree</b> 同意</li>
+          <li><b>refuse</b> 拒絕</li>
+        </ul>
+        <div class="story">
+          <h3>故事：還沒出發的旅行</h3>
+          <ul>
+            <li><span class="en">I want <b>to go</b> to Japan.</span><span class="zh">我想去日本。</span></li>
+            <li><span class="en">I hope <b>to see</b> snow there.</span><span class="zh">我希望在那裡看到雪。</span></li>
+            <li><span class="en">I plan <b>to go</b> in winter.</span><span class="zh">我打算冬天去。</span></li>
+            <li><span class="en">I decided <b>to save</b> money.</span><span class="zh">我決定存錢。</span></li>
+            <li><span class="en">I need <b>to learn</b> some Japanese.</span><span class="zh">我需要學一點日文。</span></li>
+            <li><span class="en">I promised <b>to study</b> hard.</span><span class="zh">我答應要好好讀書。</span></li>
+          </ul>
+        </div>
+        <p class="tip">為了…（目的）也用 to：<span class="en">I went to the store <b class="kt">to buy</b> milk.</span></p>
+      </div>
+    </section>
+
+    <section class="box ing">
+      <h2>📦 V-ing｜看那件事：把動作打包成一件事</h2>
+      <div class="bd">
+        <p class="note">動名詞＝動詞變名詞</p>
+        <ul class="chips">
+          <li><b>enjoy</b> 享受</li>
+          <li><b>finish</b> 完成</li>
+          <li><b>practice</b> 練習</li>
+          <li><b>keep</b> 一直、持續</li>
+          <li><b>mind</b> 介意</li>
+          <li><b>avoid</b> 避免</li>
+          <li><b>give up</b> 放棄</li>
+          <li><b>quit</b> 戒掉、不再</li>
+          <li><b>spend＋時間</b> 花時間（在一件事上）</li>
+          <li><b>be busy</b> 忙著</li>
+        </ul>
+        <div class="story">
+          <h3>故事：打籃球這件事</h3>
+          <ul>
+            <li><span class="en">I enjoy <b>playing</b> basketball.</span><span class="zh">我很喜歡打籃球。</span></li>
+            <li><span class="en">I practice <b>shooting</b> every day.</span><span class="zh">我每天練習投籃。</span></li>
+            <li><span class="en">I keep <b>practicing</b> even in the rain.</span><span class="zh">就算下雨，我也一直練。</span></li>
+            <li><span class="en">I don't mind <b>getting</b> wet.</span><span class="zh">我不介意淋濕。</span></li>
+            <li><span class="en">I always finish <b>doing</b> my homework first.</span><span class="zh">我總是先把功課寫完。</span></li>
+            <li><span class="en">I will never give up <b>playing</b> basketball!</span><span class="zh">我絕不放棄打籃球！</span></li>
+          </ul>
+        </div>
+        <p class="tip">動作當主詞也用 V-ing：<span class="en"><b class="ki">Swimming</b> is fun.</span></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="box both">
+    <h2>兩個都可以（意思差不多）</h2>
+    <div class="bd">
+      <ul class="chips">
+        <li><b>like</b> 喜歡</li>
+        <li><b>love</b> 愛</li>
+        <li><b>hate</b> 討厭</li>
+        <li><b>start</b> 開始</li>
+        <li><b>begin</b> 開始</li>
+      </ul>
+      <p class="ex">I like <b class="kb">to swim</b>. ＝ I like <b class="kb">swimming</b>.</p>
+    </div>
+  </section>
+
+  <section class="box mix change">
+    <h2>意思會變！stop／remember／forget</h2>
+    <div class="bd">
+      <table>
+        <thead>
+          <tr><td></td><th class="ct">to V（往前：還沒做）</th><th class="ci">V-ing（那件事：在做／做過）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>stop</th>
+            <td>stop <b class="kt">to buy</b> a drink <span class="zh">停下來去買飲料</span></td>
+            <td>stop <b class="ki">drinking</b> cola <span class="zh">不再喝可樂</span></td>
+          </tr>
+          <tr>
+            <th>remember</th>
+            <td>Remember <b class="kt">to lock</b> the door. <span class="zh">記得要鎖門</span></td>
+            <td>I remember <b class="ki">locking</b> the door. <span class="zh">記得鎖過門了</span></td>
+          </tr>
+          <tr>
+            <th>forget</th>
+            <td>I forgot <b class="kt">to bring</b> my umbrella. <span class="zh">忘了帶傘</span></td>
+            <td>I'll never forget <b class="ki">meeting</b> you. <span class="zh">永遠忘不了遇見你</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="box ing prep">
+    <h2>介系詞後面 → 一律 V-ing<span class="sub">（介系詞要接名詞，V-ing 就是動作變成的名詞）</span></h2>
+    <div class="bd">
+      <ul class="chips">
+        <li><b>good at</b> 擅長</li>
+        <li><b>interested in</b> 對…有興趣</li>
+        <li><b>afraid of</b> 害怕</li>
+        <li><b>tired of</b> 厭倦</li>
+        <li><b>thank you for</b> 謝謝你…</li>
+        <li><b>how about</b> …如何？</li>
+        <li><b>before</b> 在…之前</li>
+        <li><b>after</b> 在…之後</li>
+        <li><b>without</b> 沒有…</li>
+      </ul>
+      <p class="ex"><span>Thank you for <b class="ki">helping</b> me.</span> <span>How about <b class="ki">going</b> to the movies?</span></p>
+    </div>
+  </section>
+
+  <section class="box mix traps">
+    <h2>最後兩個陷阱</h2>
+    <ul class="bd">
+      <li><b class="ci">look forward to＋V-ing</b>：這個 to 是介系詞（後面能接 the trip）→ I'm looking forward <b class="ki">to seeing</b> you.</li>
+      <li><b class="ci">spend＋時間＋V-ing</b> ＝ <b class="ct">It takes＋人＋時間＋to V</b>：<br>I spend 20 minutes <b class="ki">walking</b> to school. ＝ It takes me 20 minutes <b class="kt">to walk</b> to school.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">不確定時，回到那句話：<span class="ct">to 往前看</span>，<span class="ci">ing 看那件事</span>。</footer>
+</main>
+</body>
+</html>
