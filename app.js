@@ -159,6 +159,7 @@
         h('p', { class: 'hero-sub' }, '國二英文闖關練習'),
         slogan()),
       saveFailed && h('p', { class: 'save-note', 'data-testid': 'save-warning' }, '進度沒辦法儲存（可能是無痕模式），關掉頁面後會不見。'),
+      guide(),
       h('ol', { class: 'stages' }, C.stages.map(stage => stageCard(stage))),
       h('div', { class: 'stack' },
         wrong > 0 && h('button', { class: 'btn', 'data-testid': 'review-button', 'data-count': wrong, onclick: () => startReview() },
@@ -166,6 +167,22 @@
         h('button', { class: 'btn', 'data-testid': 'cheatsheet-button', onclick: () => showCheatsheet() },
           h('span', { 'aria-hidden': 'true' }, '📝'), '口訣小抄')),
       resetBox()), title);
+  }
+
+  // The 30-second how-to: open for a first-time visitor, folded once they have started a stage.
+  function guide() {
+    const fresh = Object.keys(progress.introSeen).length === 0 && Object.keys(progress.best).length === 0;
+    return h('details', { class: 'guide card', 'data-testid': 'guide', open: fresh },
+      h('summary', {}, h('span', { 'aria-hidden': 'true' }, '📖 '), '怎麼玩？（30 秒看完）'),
+      h('ol', { class: 'guide-steps' },
+        h('li', {}, '從第 1 關開始。每一關會先看幾張說明卡，看完再答題。'),
+        h('li', {}, '答題時看有底線的那個字：它在「往前想去做」→ 選 ', h('span', { class: 'c-to term' }, 'to V'),
+          '；在「處理一件事」→ 選 ', h('span', { class: 'c-ing term' }, 'V-ing'), '。'),
+        h('li', {}, '答錯沒關係！會告訴你為什麼，那題等一下會再考你一次。'),
+        h('li', {}, '第一次就答對 75% 以上就過關，下一關會打開。'),
+        h('li', {}, '錯過的題目會收進「錯題本」。有空就點進去練，同一題連續答對兩次就會移出。'),
+        h('li', {}, '忘了規則？點「口訣小抄」，或看紙本口訣卡。')),
+      h('p', { class: 'guide-tip' }, '一天玩一關就好，大約 5 分鐘。'));
   }
 
   function stageCard(stage) {

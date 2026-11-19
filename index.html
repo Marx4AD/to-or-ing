@@ -66,6 +66,13 @@
   .hero h1 { font-size: 1.875rem; line-height: 1.3; font-weight: 800; }
   .hero-sub { margin-top: 4px; color: var(--muted); }
   .save-note { color: var(--muted); font-size: 1rem; text-align: center; }
+  .guide { padding: 0 16px; }
+  .guide summary { min-height: 3rem; display: flex; align-items: center; font-weight: 800; cursor: pointer; list-style: none; }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::after { content: "＋"; margin-left: auto; color: var(--muted); }
+  .guide[open] summary::after { content: "－"; }
+  .guide-steps { list-style: decimal; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+  .guide-tip { margin: 8px 0 14px; color: var(--muted); font-weight: 700; }
   .slogan { margin-top: 12px; text-align: center; font-weight: 700; }
   .pill { display: inline-block; margin: 4px 0; padding: 4px 14px; border-radius: 999px; }
   .pill.form-to { background: var(--to-bg); color: var(--to); }
