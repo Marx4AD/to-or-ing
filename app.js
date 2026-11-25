@@ -295,7 +295,8 @@
     const { item, retry, index, length } = play.q;
     const title = h('span', { class: 'progress', 'data-testid': 'progress', tabindex: '-1' }, `第 ${index} / ${length} 題`);
     const streak = h('span', { class: 'streak' }, `連對 ${play.streak}`);
-    const answerBox = h('div', { 'aria-live': 'polite' }, play.feedback ? feedbackView() : optionsView(item));
+    const feedback = play.feedback ? feedbackView() : null;
+    const answerBox = h('div', { 'aria-live': 'polite' }, feedback || optionsView(item));
     live = { streak, answerBox };
     leaveHome();
     render(h('section', { class: 'screen', 'data-testid': 'question', 'data-item-id': item.id, 'data-retry': String(retry) },
@@ -309,6 +310,8 @@
       answerBox,
       h('button', { class: 'btn-text show-intro', 'data-testid': 'show-intro', onclick: () => showIntro(introStageId(), true) },
         h('span', { 'aria-hidden': 'true' }, '📖 '), '看說明')), title);
+    // Back from 看說明 on an answered item: render() starts at the top, so bring 「下一題」 back into view as onAnswer does.
+    if (feedback) feedback.scrollIntoView({ block: 'nearest' });
   }
 
   function optionsView(item) {
